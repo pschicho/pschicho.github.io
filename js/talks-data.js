@@ -10,6 +10,24 @@
 // `description`: fill to show a blurb below the talk title on the page.
 window.TALKS = [
   {
+    "title": "Describing strong gravitational waves in thermal field theory",
+    "description": "",
+    "date": "2026-12-17",
+    "type": "invited seminar talk",
+    "location": "University of Graz, Graz, Austria",
+    "category": "Seminar"
+  },
+  {
+    "title": "Describing strong gravitational waves in thermal field theory",
+    "description": "",
+    "date": "2026-12-15",
+    "type": "invited talk",
+    "event": "Asymptotic Safety meets Particle Physics & Friends",
+    "location": "DESY, Hamburg, Germany",
+    "talkUrl": "https://indico.global/event/19689/",
+    "category": "Conference"
+  },
+  {
     "title": "Cosmological phase transitions across all length scales",
     "description": "",
     "date": "2026-12-11",
@@ -24,7 +42,7 @@ window.TALKS = [
     "type": "talk",
     "event": "the PT@Geneva meeting",
     "location": "CERN, Geneva, Switzerland",
-    "category": "Seminar",
+    "category": "Seminar"
   },
   {
     "title": "Fun with higher orders and operators",
