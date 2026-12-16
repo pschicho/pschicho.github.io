@@ -10,7 +10,7 @@
 // `description`: fill to show a blurb below the talk title on the page.
 window.TALKS = [
   {
-    "title": "Describing strong gravitational waves in thermal field theory",
+    "title": "From 3D EFT to the 4D lattice for cosmological phase transitions",
     "description": "",
     "date": "2026-12-17",
     "type": "invited seminar talk",
@@ -20,7 +20,7 @@ window.TALKS = [
   {
     "title": "Describing strong gravitational waves in thermal field theory",
     "description": "",
-    "date": "2026-12-15",
+    "date": "2026-12-14",
     "type": "invited talk",
     "event": "Asymptotic Safety meets Particle Physics & Friends",
     "location": "DESY, Hamburg, Germany",
