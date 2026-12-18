@@ -10,6 +10,31 @@
 // `description`: fill to show a blurb below the talk title on the page.
 window.TALKS = [
   {
+    "title": "TBA",
+    "description": "",
+    "date": "2027-04-16",
+    "type": "invited seminar talk",
+    "location": "University of Nottingham, Nottingham, United Kingdom",
+    "category": "Seminar"
+  },
+  {
+    "title": "TBA",
+    "description": "",
+    "date": "2027-04-15",
+    "type": "invited seminar talk",
+    "location": "Durham University, Durham, United Kingdom",
+    "category": "Seminar"
+  },
+  {
+    "title": "TBA",
+    "description": "",
+    "date": "2027-04-12",
+    "type": "invited plenary talk",
+    "event": "Gravitational Waves from the Early Universe and Binary Systems",
+    "location": "Higgs Centre for Theoretical Physics, Edinburgh, United Kingdom",
+    "category": "Conference"
+  },
+  {
     "title": "From 3D EFT to the 4D lattice for cosmological phase transitions",
     "description": "",
     "date": "2026-12-17",
