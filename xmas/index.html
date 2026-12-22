@@ -53,20 +53,22 @@
   <p id="time"></p>
 
   <script>
-    // Counts down to December 25, 00:00 in the visitor's time zone.
-    // Shows the greeting all day on the 25th, then moves on to next year.
+    // Counts down to Christmas in Austria: December 24, 00:00 Austrian time
+    // (UTC+1 in winter), wherever the visitor is.
+    // Shows the greeting on the 24th and 25th, then moves on to next year.
     (function () {
       var days = document.getElementById('days');
       var time = document.getElementById('time');
 
       function unit(n, name) { return n + ' ' + name + (n === 1 ? '' : 's'); }
+      function austria(year, day) { return Date.UTC(year, 11, day) - 3600000; }
       function pad(n) { return (n < 10 ? '0' : '') + n; }
 
       function tick() {
         var now = new Date();
-        var year = now.getFullYear();
-        if (now >= new Date(year, 11, 26)) year++;
-        var s = Math.ceil((new Date(year, 11, 25) - now) / 1000);
+        var year = new Date(now.getTime() + 3600000).getUTCFullYear();
+        if (now >= austria(year, 26)) year++;
+        var s = Math.ceil((austria(year, 24) - now) / 1000);
         if (s <= 0) {
           days.textContent = 'Merry Christmas!';
           time.textContent = '';
