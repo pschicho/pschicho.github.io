@@ -59,7 +59,9 @@
       title: talk.title,
       url: talk.talkUrl,
       description: talk.description,
-      meta: [formatTalkDate(talk), describeTalk(talk)],
+      date: formatTalkDate(talk),
+      tag: parseTalkDate(talk).getTime() >= Date.now() ? "Upcoming" : "",
+      meta: [describeTalk(talk)],
       buttons: buttons,
       small: true
     });

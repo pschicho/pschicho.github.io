@@ -19,7 +19,8 @@ window.addEventListener('DOMContentLoaded', () => {
         return window.Site.streamItem({
             title: o.title,
             url: o.url,
-            meta: [formatDate(o), o.where],
+            date: formatDate(o),
+            meta: [o.where],
             buttons: o.links
         });
     }
@@ -42,8 +43,8 @@ window.addEventListener('DOMContentLoaded', () => {
         <div class="home-section-bg"></div>
         <div class="container">
             <div class="row">
-                <div class="section-heading col-12 col-lg-4 mb-3 mb-lg-0 d-flex flex-column align-items-center align-items-lg-start">
-                    <h1>Outreach</h1>
+                <div class="section-heading col-12 col-lg-4 mb-3 mb-lg-0">
+                    <h2>Outreach</h2>
                 </div>
                 <div class="col-12 col-lg-8">
                     ${newestFirst(outreach).map(streamItem).join('\n')}

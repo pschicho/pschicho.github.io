@@ -35,7 +35,9 @@
   //   title        text (required)
   //   url          optional link on the title
   //   description  optional text below the title
-  //   meta         list of texts joined by middots, e.g. [date, venue]
+  //   date         optional date, shown next to the entry
+  //   tag          optional short label under the date, e.g. "Upcoming"
+  //   meta         list of texts joined by middots, e.g. [venue]
   //   buttons      list of { label, url }
   //   small        true for compact buttons (talks), false for the
   //                research-block style (lectures, outreach)
@@ -53,6 +55,8 @@
 
     return [
       '<div class="d-flex align-items-start stream-item view-compact">',
+      item.date ? '  <div class="stream-date">' + escapeHtml(item.date) +
+        (item.tag ? ' <span class="stream-tag">' + escapeHtml(item.tag) + '</span>' : '') + '</div>' : '',
       '  <div class="flex-grow-1">',
       '    <div class="section-subheading article-title mb-0 mt-0">' + title + '</div>',
       item.description ? '    <div class="article-style">' + escapeHtml(item.description) + '</div>' : '',

@@ -1,11 +1,13 @@
 /*************************************************
  *  Dark mode, shared by every page.
  *
- *  Three modes, stored in localStorage under "dark_mode":
- *    0 = light, 1 = dark, 2 = auto (follow the OS; the default).
- *  Clicking .js-dark-toggle cycles light → dark → auto → light …
+ *  The site follows the system setting until the visitor picks a theme with
+ *  .js-dark-toggle. Every click switches between light and dark; the icon shows
+ *  what the click will do (moon: go dark, sun: go light). The choice is stored
+ *  in localStorage under "dark_mode": 0 = light, 1 = dark, 2 = follow the system.
+ *  Picking the theme the system uses anyway goes back to following it.
  *
- *  Load at the end of <body> so the theme is applied before first paint.
+ *  Load at the start of <body> so the theme is applied before first paint.
  **************************************************/
 
 (function () {
@@ -38,31 +40,45 @@
     }
   }
 
-  function updateIcon(mode) {
-    var icons = document.querySelectorAll('.js-dark-toggle i');
-    var icon = ['fa-moon', 'fa-palette', 'fa-sun'][mode];
-    Array.prototype.forEach.call(icons, function (i) {
-      i.classList.remove('fa-moon', 'fa-palette', 'fa-sun');
-      i.classList.add(icon);
+  function updateToggles(dark) {
+    Array.prototype.forEach.call(document.querySelectorAll('.js-dark-toggle'), function (toggle) {
+      var icon = toggle.querySelector('i');
+      if (icon) {
+        icon.classList.toggle('fa-sun', dark);
+        icon.classList.toggle('fa-moon', !dark);
+      }
+      toggle.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
     });
   }
 
-  var mode = getMode();
-  render(isDark(mode), false);
+  // Page and icon always change together.
+  function apply(animate) {
+    var dark = isDark(getMode());
+    render(dark, animate);
+    updateToggles(dark);
+  }
+
+  apply(false);
 
   function init() {
-    updateIcon(getMode());
+    updateToggles(isDark(getMode()));
     Array.prototype.forEach.call(document.querySelectorAll('.js-dark-toggle'), function (toggle) {
       toggle.addEventListener('click', function (event) {
         event.preventDefault();
-        var next = (getMode() + 1) % 3;
-        setMode(next);
-        updateIcon(next);
-        render(isDark(next), true);
+        var dark = !document.body.classList.contains('dark');
+        setMode(dark === osDark.matches ? 2 : Number(dark));
+        // Without storage (private mode) the theme still changes on this page.
+        render(dark, true);
+        updateToggles(dark);
       });
     });
-    osDark.addEventListener('change', function () {
-      if (getMode() === 2) render(osDark.matches, true);
+    osDark.addEventListener('change', function () { apply(true); });
+    // Changed in another tab, or on another page before coming back to this one.
+    window.addEventListener('storage', function (event) {
+      if (event.key === KEY) apply(true);
+    });
+    window.addEventListener('pageshow', function (event) {
+      if (event.persisted) apply(false);
     });
   }
 

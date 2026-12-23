@@ -1,11 +1,15 @@
 /*************************************************
  *  Philipp Schicho – site.js
  *
- *  Scroll, Isotope, navbar. Dark mode lives in theme.js.
+ *  Scroll, Isotope, navbar, LISA video, Christmas tree. Dark mode lives in theme.js.
  *  Based on Hugo Academic / Wowchemy (MIT).
  **************************************************/
 
 (function ($) {
+
+  // Jump instead of scrolling smoothly if the system asks for less motion.
+  let reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $.fx.off = reducedMotion;
 
   /* ---------------------------------------------------------------------------
    * Navbar height (dynamic – accounts for mobile vs desktop).
@@ -115,6 +119,36 @@
     }
     $(this).addClass('active').siblings().removeClass('active all');
   });
+
+  /* ---------------------------------------------------------------------------
+   * Videos (LISA, 12 MB) load and play only while they are on screen. With
+   * reduced motion they wait for the visitor to press play.
+   * --------------------------------------------------------------------------- */
+
+  document.querySelectorAll('video[preload=none]').forEach(function (video) {
+    if (reducedMotion) {
+      video.controls = true;
+      return;
+    }
+    new IntersectionObserver(function (entries) {
+      if (entries[entries.length - 1].isIntersecting) {
+        video.play().catch(function () { video.controls = true; });
+      } else {
+        video.pause();
+      }
+    }).observe(video);
+  });
+
+  /* ---------------------------------------------------------------------------
+   * Christmas tree on the homepage, linking to the countdown: December 1 to 28,
+   * in Austrian time (UTC+1 in winter) like the countdown itself.
+   * --------------------------------------------------------------------------- */
+
+  let tree = document.querySelector('.xmas-tree');
+  if (tree) {
+    let austria = new Date(Date.now() + 3600000);
+    tree.hidden = austria.getUTCMonth() !== 11 || austria.getUTCDate() > 28;
+  }
 
   /* ---------------------------------------------------------------------------
    * Collapse mobile navbar when a link is clicked.

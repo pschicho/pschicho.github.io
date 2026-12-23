@@ -56,7 +56,7 @@ window.TALKS = [
     "title": "Describing strong gravitational waves in thermal field theory",
     "description": "",
     "date": "2026-12-14",
-    "type": "invited talk",
+    "type": "invited plenary talk",
     "event": "Asymptotic Safety meets Particle Physics & Friends",
     "location": "DESY, Hamburg, Germany",
     "talkUrl": "https://indico.global/event/19689/",

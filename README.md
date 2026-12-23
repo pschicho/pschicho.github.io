@@ -10,6 +10,12 @@ customizations (colors, gutters, container width, navbar). Libraries come from c
 Bootstrap 5 (CSS and JS), jQuery, Isotope and
 imagesLoaded (research filter), MathJax 2 (LaTeX in INSPIRE titles).
 
+The look follows the TPC logo: its orange-to-navy gradient colors the bubbles at the
+top of the homepage, and the magenta rule under "TPC" marks section headings and the
+current navbar link. The navbar is black in both themes. The colors for both themes are variables at the top of
+`css/styles.css` (`--ink`, `--paper`, `--accent`, …). Sections share one grid: heading
+on the left (it stays in view while scrolling), content on the right.
+
 ## Pages
 
 | File | Content |
@@ -17,6 +23,7 @@ imagesLoaded (research filter), MathJax 2 (LaTeX in INSPIRE titles).
 | `index.html` | Homepage: about, experience, publications, group, research, teaching, talks, contact |
 | `talks/index.html` | Full talk list |
 | `thesis/index.html` | Thesis enquiry form for students (see below) |
+| `xmas/index.html` | Christmas countdown; the homepage shows a tree linking to it from December 1 to 28 |
 
 ## Content that lives in data files
 
@@ -35,9 +42,10 @@ touches the HTML. Each file documents its fields at the top.
 
 | File | Purpose |
 | --- | --- |
-| `js/theme.js` | Dark mode (light / dark / auto), shared by all pages; loaded first in `<body>` |
+| `js/theme.js` | Dark mode: follows the system until the visitor picks light or dark; shared by all pages, loaded first in `<body>` |
 | `js/render.js` | Shared helpers (`window.Site`): HTML escaping, list-entry markup, file:// URL fix |
-| `js/site.js` | Navbar scrolling, scrollspy, Isotope research filter |
+| `js/site.js` | Navbar scrolling, scrollspy, Isotope research filter, LISA video (loads only on screen), Christmas tree (December 1 to 28) |
+| `js/bubbles.js` | First-order phase transition behind the homepage greeting: plays once per visit, then stands still; a click nucleates a bubble |
 | `js/mathjax-config.js` | MathJax settings; must load before MathJax |
 | `js/thesis-form.js` | Sends the thesis enquiry form to Web3Forms |
 

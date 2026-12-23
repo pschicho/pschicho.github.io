@@ -9,7 +9,9 @@ window.addEventListener('DOMContentLoaded', () => {
     }
 
     const BASE_QUERY = 'authors.recid:1639147';
-    const BASE_FIELDS = 'titles,citation_count,control_number,dois,arxiv_eprints,publication_info,authors';
+    const BASE_FIELDS = 'titles,citation_count,control_number,dois,arxiv_eprints,publication_info,authors.full_name,authors.recid,earliest_date';
+
+    const esc = window.Site.escapeHtml;
 
     const formatAuthorName = (author) => {
         const fullName = author && author.full_name ? author.full_name : '';
@@ -22,35 +24,43 @@ window.addEventListener('DOMContentLoaded', () => {
         return `${firstNames} ${lastName}`.trim();
     };
 
+    const SELF = 1639147; // INSPIRE author id
+
+    // At most four names, always including Philipp's, which is set in bold.
     const summarizeAuthors = (authors) => {
-        const names = (authors || []).map(formatAuthorName).filter(Boolean);
+        const names = (authors || []).map((author) => {
+            const name = esc(formatAuthorName(author));
+            return { self: author.recid === SELF, html: author.recid === SELF ? `<strong>${name}</strong>` : name };
+        }).filter((name) => name.html);
 
         if (names.length <= 4) {
-            return names.join(', ');
+            return names.map((name) => name.html).join(', ');
         }
 
-        return `${names.slice(0, 4).join(', ')}, et al.`;
+        const self = names.findIndex((name) => name.self);
+        if (self < 4) {
+            return `${names.slice(0, 4).map((name) => name.html).join(', ')}, et al.`;
+        }
+        return `${names.slice(0, 3).map((name) => name.html).join(', ')}, …, ${names[self].html}, et al.`;
     };
 
+    // "Phys.Rev.D 103 (2021) 115035"
     const publicationLabel = (publicationInfo) => {
         const primaryPublication = (publicationInfo || [])[0] || {};
+        const year = primaryPublication.year;
 
         if (primaryPublication.pubinfo_freetext) {
-            return primaryPublication.pubinfo_freetext;
+            const text = primaryPublication.pubinfo_freetext;
+            return year && !text.includes(String(year)) ? `${text} (${year})` : text;
         }
 
-        const parts = [
+        return [
             primaryPublication.journal_title,
             primaryPublication.journal_volume,
+            year ? `(${year})` : '',
             primaryPublication.artid || primaryPublication.page_start,
-        ].filter(Boolean);
-
-        return parts.join(', ');
+        ].filter(Boolean).join(' ');
     };
-
-    const citationLabel = (count) => `${count} citation${count === 1 ? '' : 's'}`;
-
-    const esc = window.Site.escapeHtml;
 
     // INSPIRE titles may contain LaTeX ($…$, left as text for MathJax) and
     // MathML (<math>…</math>). Keep MathML elements, turn anything else into
@@ -80,20 +90,19 @@ window.addEventListener('DOMContentLoaded', () => {
         return template.innerHTML;
     };
 
-    const publicationCard = (item, badge) => {
+    // figure: what the list is about, set next to the paper as { value, label }
+    // note: optional text after the journal reference
+    const publicationCard = (item, figure, note = '') => {
         const metadata = item.metadata || {};
         const title = ((metadata.titles || [])[0] || {}).title || 'Untitled publication';
         const authors = summarizeAuthors(metadata.authors);
-        const publication = publicationLabel(metadata.publication_info);
-        const year = (((metadata.publication_info || [])[0] || {}).year || '').toString();
-        const citationCount = Number(metadata.citation_count || 0);
+        const publication = [publicationLabel(metadata.publication_info), note].filter(Boolean).join(' · ');
         const arxiv = ((metadata.arxiv_eprints || [])[0] || {}).value;
         const doi = ((metadata.dois || [])[0] || {}).value;
         const inspireUrl = metadata.control_number
             ? `https://inspirehep.net/literature/${metadata.control_number}`
             : 'https://inspirehep.net/authors/1639147';
 
-        const metaBits = [publication, year].filter(Boolean).join(' · ');
         const links = [
             window.Site.externalLink(inspireUrl, 'INSPIRE'),
             doi ? window.Site.externalLink(`https://doi.org/${doi}`, 'DOI') : '',
@@ -102,17 +111,33 @@ window.addEventListener('DOMContentLoaded', () => {
 
         return `
             <li class="publication-card">
-              <div class="publication-card-topline">
-                <span class="publication-rank">${esc(badge)}</span>
-                <span class="publication-citations">${citationLabel(citationCount)}</span>
+              <div>
+                <span class="publication-figure">${esc(figure.value)}</span>
+                <span class="publication-figure-label">${esc(figure.label)}</span>
               </div>
-              <h3 class="publication-card-title">
-                ${window.Site.externalLink(inspireUrl, sanitizeTitle(title))}
-              </h3>
-              <p class="publication-card-authors">${esc(authors)}</p>
-              ${metaBits ? `<p class="publication-card-meta">${esc(metaBits)}</p>` : ''}
-              <div class="publication-card-links">${links}</div>
+              <div>
+                <h4 class="publication-card-title">
+                  ${window.Site.externalLink(inspireUrl, sanitizeTitle(title))}
+                </h4>
+                <p class="publication-card-authors">${authors}</p>
+                ${publication ? `<p class="publication-card-meta">${esc(publication)}</p>` : ''}
+                <div class="publication-card-links">${links}</div>
+              </div>
             </li>`;
+    };
+
+    const citationFigure = (item) => {
+        const count = Number((item.metadata || {}).citation_count || 0);
+        return { value: count.toLocaleString('en-US'), label: count === 1 ? 'citation' : 'citations' };
+    };
+
+    // "2026-12-22" -> Dec / 2026; the day may be missing
+    const dateFigure = (item) => {
+        const [year, month] = ((item.metadata || {}).earliest_date || '').split('-');
+        const name = month
+            ? new Date(Date.UTC(year, month - 1, 1)).toLocaleString('en-US', { month: 'short', timeZone: 'UTC' })
+            : '';
+        return name ? { value: name, label: year } : { value: year || 'New', label: '' };
     };
 
     const typeset = (element) => {
@@ -122,14 +147,17 @@ window.addEventListener('DOMContentLoaded', () => {
     };
 
     const renderPublications = (items) => {
-        list.innerHTML = items.map((item, index) => publicationCard(item, `Top ${index + 1}`)).join('');
+        list.innerHTML = items.map((item) => publicationCard(item, citationFigure(item))).join('');
         status.hidden = true;
         list.hidden = false;
         typeset(list);
     };
 
     const renderLatest = (item) => {
-        latestList.innerHTML = publicationCard(item, 'Latest');
+        // Citations appear once there are any.
+        const cited = citationFigure(item);
+        const note = cited.value === '0' ? '' : `${cited.value} ${cited.label}`;
+        latestList.innerHTML = publicationCard(item, dateFigure(item), note);
         latestStatus.hidden = true;
         latestList.hidden = false;
         typeset(latestList);
@@ -153,6 +181,7 @@ window.addEventListener('DOMContentLoaded', () => {
             renderPublications(items);
         })
         .catch(() => {
+            status.classList.add('is-error');
             status.textContent = 'Could not load INSPIRE data right now. The hand-picked list below is still available.';
         });
 
@@ -175,6 +204,7 @@ window.addEventListener('DOMContentLoaded', () => {
                 renderLatest(items[0]);
             })
             .catch(() => {
+                latestStatus.classList.add('is-error');
                 latestStatus.textContent = 'Could not load latest publication from INSPIRE.';
             });
     }

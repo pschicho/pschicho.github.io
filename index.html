@@ -10,8 +10,11 @@
   <link rel=icon type=image/png sizes=32x32 href=assets/img/favicon-32x32.png>
   <link rel=icon type=image/png sizes=16x16 href=assets/img/favicon-16x16.png>
   <link rel=apple-touch-icon sizes=180x180 href=assets/img/apple-touch-icon.png>
-  <link rel=alternate hreflang="en" href="./">
-  <meta name=theme-color content="#1565c0">
+  <link rel=alternate hreflang="en" href="https://pschicho.github.io/">
+  <meta name=theme-color content="#000000">
+
+  <!-- Diagrams behind the portrait: a CSS background, so the browser would find it late -->
+  <link rel=preload as=image href=assets/img/all_diags.svg>
 
   <!-- Icons: Academicons (INSPIRE, ORCID, …) and Font Awesome (free) -->
   <link rel=stylesheet
@@ -23,9 +26,9 @@
   <!-- Google fonts-->
   <link rel=preconnect href=https://fonts.gstatic.com crossorigin>
   <link rel=preload as=style
-    href="https://fonts.googleapis.com/css2?family=Cutive+Mono&family=Lora:wght@400;700&family=Roboto:wght@400;700&display=swap">
+    href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&family=Roboto:wght@400;700&display=swap">
   <link rel=stylesheet
-    href="https://fonts.googleapis.com/css2?family=Cutive+Mono&family=Lora:wght@400;700&family=Roboto:wght@400;700&display=swap">
+    href="https://fonts.googleapis.com/css2?family=Lora:wght@400;700&family=Roboto:wght@400;700&display=swap">
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.9/css/bootstrap.min.css" crossorigin="anonymous">
   <link rel="stylesheet" href="css/styles.css">
@@ -131,10 +134,12 @@
     </header>
   </div>
 
-  <div class=page-body>
+  <main class=page-body>
     <span id="homepage" class="d-none"></span>
     <section id=about class="home-section wg-about-avatar">
       <div class=home-section-bg></div>
+      <!-- First-order phase transition, drawn by js/bubbles.js -->
+      <canvas class="bubble-canvas" aria-hidden="true"></canvas>
       <div class="container">
         <div class="row align-items-center" itemprop="author" itemscope itemtype="http://schema.org/Person" itemref="person-email">
           <div class="col-12 col-lg-4">
@@ -214,7 +219,7 @@
               <a href="https://data.snf.ch/grants/grant/215997" target="_blank" rel="noopener">PRECLISA</a>.
               I am also a core member of the LISA Cosmology Working Group.
             </p>
-            <h3 class="bio-label">Research interests</h3>
+            <h2 class="bio-label">Research interests</h2>
             <ul class="bio-interests">
               <li>Gravitational waves</li>
               <li>Cosmological phase transitions</li>
@@ -231,6 +236,39 @@
             </div>
           </div>
         </div>
+        <div class="hero-foot">
+          <button type="button" class="bubble-button" hidden>Nucleate bubble</button>
+          <!-- Shown from December 1 to 28 (js/site.js); same drawing as in xmas/index.html -->
+          <a class="xmas-tree" href="xmas/index.html" aria-label="Christmas countdown" hidden>
+            <svg viewBox="0 0 110.2 110.2" fill="none" stroke="currentColor" stroke-linejoin="round" aria-hidden="true">
+              <g stroke-width="3.49">
+                <path d="M 107.4 55.1 C 107.4 26.2 84.0 2.8 55.1 2.8 C 26.2 2.8 2.8 26.2 2.8 55.1 C 2.8 84.0 26.2 107.4 55.1 107.4 C 84.0 107.4 107.4 84.0 107.4 55.1"/>
+                <path d="M 50.2 90.3 L 50.2 107.2"/>
+                <path d="M 60.0 90.3 L 60.0 107.2"/>
+              </g>
+              <g stroke-width="2.44">
+                <path d="M 46.0 21.7 C 47.4 19.6 42.8 16.6 39.7 21.3 C 37.1 25.2 37.1 27.7 38.0 28.9"/>
+                <path d="M 46.0 21.7 C 44.7 23.9 40.0 20.8 44.2 14.3 C 48.5 7.9 53.1 10.9 51.7 13.0 C 50.4 15.1 45.7 12.1 48.8 7.4 C 51.3 3.5 53.6 2.5 55.1 2.8"/>
+                <path d="M 58.5 13.0 C 59.9 15.1 64.5 12.1 61.4 7.4 C 58.8 3.4 56.5 2.5 55.1 2.8"/>
+                <path d="M 58.5 13.0 C 57.1 10.9 61.8 7.9 66.0 14.3 C 70.2 20.8 65.5 23.9 64.2 21.7 C 62.8 19.6 67.5 16.6 70.5 21.3 C 73.1 25.2 73.1 27.7 72.2 28.9"/>
+                <path d="M 60.8 26.2 C 58.3 26.2 58.3 31.7 64.2 31.7 C 69.4 31.7 71.6 30.3 72.2 28.9"/>
+                <path d="M 60.8 26.2 C 63.3 26.2 63.3 31.7 55.1 31.7 C 46.9 31.7 46.9 26.2 49.4 26.2 C 51.9 26.2 51.9 31.7 46.0 31.7 C 40.9 31.7 38.6 30.3 38.0 28.9"/>
+                <path d="M 34.4 51.3 C 35.8 49.2 31.1 46.1 28.0 50.9 C 25.4 54.8 25.4 57.4 26.3 58.6"/>
+                <path d="M 34.4 51.3 C 33.1 53.4 28.4 50.3 32.6 43.8 C 36.9 37.3 41.6 40.3 40.2 42.5 C 38.8 44.6 34.2 41.5 37.2 36.7 C 39.9 32.8 42.2 31.7 43.6 32.1"/>
+                <path d="M 70.0 42.5 C 71.4 44.6 76.0 41.5 72.9 36.7 C 70.4 32.8 68.0 31.7 66.6 32.1"/>
+                <path d="M 70.0 42.5 C 68.6 40.3 73.3 37.3 77.6 43.8 C 81.8 50.3 77.2 53.4 75.8 51.3 C 74.4 49.2 79.1 46.1 82.2 50.9 C 84.8 54.8 84.8 57.4 83.9 58.6"/>
+                <path d="M 72.4 55.8 C 69.9 55.8 69.9 61.4 75.8 61.4 C 81.0 61.4 83.3 60.0 83.9 58.6"/>
+                <path d="M 72.4 55.8 C 74.9 55.8 74.9 61.4 66.6 61.4 C 58.3 61.4 58.3 55.8 60.9 55.8 C 63.4 55.8 63.4 61.4 55.1 61.4 C 46.9 61.4 46.9 55.8 49.4 55.8 C 51.9 55.8 51.9 61.4 43.6 61.4 C 35.3 61.4 35.3 55.8 37.8 55.8 C 40.4 55.8 40.4 61.4 34.4 61.4 C 29.2 61.4 26.9 60.0 26.3 58.6"/>
+                <path d="M 22.7 80.9 C 24.1 78.8 19.4 75.8 16.3 80.5 C 13.7 84.5 13.8 87.0 14.6 88.2"/>
+                <path d="M 22.7 80.9 C 21.3 83.0 16.7 80.0 21.0 73.4 C 25.2 66.9 29.9 70.0 28.5 72.1 C 27.1 74.2 22.5 71.1 25.6 66.4 C 28.1 62.4 30.5 61.4 32.0 61.7"/>
+                <path d="M 81.7 72.1 C 83.1 74.2 87.8 71.1 84.6 66.4 C 82.0 62.4 79.7 61.4 78.3 61.7"/>
+                <path d="M 81.7 72.1 C 80.3 70.0 85.0 66.9 89.3 73.4 C 93.5 80.0 88.8 83.0 87.5 80.9 C 86.1 78.8 90.8 75.8 93.9 80.5 C 96.5 84.5 96.5 87.0 95.6 88.2"/>
+                <path d="M 82.1 85.4 C 79.6 85.4 79.6 91.0 86.1 91.0 C 92.2 91.0 94.9 89.6 95.6 88.2"/>
+                <path d="M 82.1 85.4 C 84.6 85.4 84.6 91.0 75.3 91.0 C 66.1 91.0 66.1 85.4 68.6 85.4 C 71.1 85.4 71.1 91.0 61.9 91.0 C 52.6 91.0 52.6 85.4 55.1 85.4 C 57.6 85.4 57.6 91.0 48.4 91.0 C 39.1 91.0 39.1 85.4 41.6 85.4 C 44.1 85.4 44.1 91.0 34.9 91.0 C 25.6 91.0 25.6 85.4 28.1 85.4 C 30.6 85.4 30.6 91.0 24.1 91.0 C 18.0 91.0 15.3 89.6 14.6 88.2"/>
+              </g>
+            </svg>
+          </a>
+        </div>
       </div>
     </section>
     
@@ -241,49 +279,38 @@
     <section id=group class="home-section wg-portfolio">
       <div class=home-section-bg></div>
       <div class=container>
-          <div class="row justify-content-center">
-              <div class="section-heading col-12 mb-4 text-center">
-                  <h1 class=visually-hidden>Thermal field theory, Particles, and Cosmic phases group</h1>
-                  <figure class="group-logo mb-0" data-copyright="© 2025 Philipp Schicho" aria-hidden=true>
-                    <img class="logo-on-light" src=assets/logo/tpc-logo-horizontal-peek.svg alt="" loading=lazy>
-                    <img class="logo-on-dark" src=assets/logo/tpc-logo-horizontal-peek-dark.svg alt="" loading=lazy>
-                  </figure>
-              </div>
-              <div class="col-lg-12 mb-5 px-md-4 px-lg-5 view-showcase">
-                  <p style="text-align:justify">
-                    My research group investigates quantum theories under extreme conditions,
-                    exploring the dense and hot regimes that appear in compact star astrophysics and
-                    the early universe, while also seeking signs of new physics at the electroweak scale.
-                    Studying theories at finite temperature and density requires combining perturbative and non-perturbative methods to
-                    unravel their phase structure.
-                    Developing and applying this interplay of theoretical tools is at the heart of
-                    the Thermal field theory, Particles, and Cosmic phases group.
-                  </p>
-              </div>
-              <div class="col-lg-12 mb-5 px-md-4 px-lg-5 view-showcase">
-                  <div class="row">
-                      <div class="col-12 col-md-4">
-                          <div class="section-subheading article-title mb-0 mt-0">
-                               Group members 
-                          </div>
-                      </div>
-                      <div class="col-12 col-md-8">
-                          <div id="group-members-root"></div>
-                          <div class="thesis-callout">
-                            <p class="mb-0">
-                              <strong>Interested in a Master's thesis in our group?</strong>
-                              Get in touch via the enquiry form.
-                              You can explore our current topics in the
-                              <a href="#research" data-target="#research">research overview</a>.
-                            </p>
-                            <a class="btn btn-primary" href="thesis/index.html">
-                              Thesis enquiry form<i class="fas fa-angle-right ms-2" aria-hidden="true"></i>
-                            </a>
-                          </div>
-                      </div>
-                  </div>
-              </div>
+        <div class="row">
+          <div class="section-heading col-12 col-lg-4 mb-4 mb-lg-0">
+            <h2 class=visually-hidden>Thermal field theory, Particles, and Cosmic phases group</h2>
+            <figure class="group-logo mb-0" data-copyright="© 2025 Philipp Schicho" aria-hidden=true>
+              <img class="logo-on-light" src=assets/logo/tpc-logo-horizontal-peek.svg alt="" loading=lazy>
+              <img class="logo-on-dark" src=assets/logo/tpc-logo-horizontal-peek-dark.svg alt="" loading=lazy>
+            </figure>
           </div>
+          <div class="col-12 col-lg-8">
+            <p>
+              My research group investigates quantum theories under extreme conditions,
+              exploring the dense and hot regimes that appear in compact star astrophysics and
+              the early universe, while also seeking signs of new physics at the electroweak scale.
+              Studying theories at finite temperature and density requires combining perturbative and non-perturbative methods to
+              unravel their phase structure.
+              Developing and applying this interplay of theoretical tools is at the heart of
+              the Thermal field theory, Particles, and Cosmic phases group.
+            </p>
+            <div id="group-members-root"></div>
+            <div class="thesis-callout">
+              <p class="mb-0">
+                <strong>Interested in a Master's thesis in our group?</strong>
+                Get in touch via the enquiry form.
+                You can explore our current topics in the
+                <a href="#research" data-target="#research">research overview</a>.
+              </p>
+              <a class="btn btn-primary" href="thesis/index.html">
+                Thesis enquiry form<i class="fas fa-angle-right ms-2" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </div>
       </div>
     </section> 
     
@@ -291,16 +318,12 @@
     <section id=research class="home-section wg-portfolio">
       <div class=home-section-bg></div>
       <div class=container>
-          <div class="row justify-content-center">
-              <div class="section-heading col-12 mb-3 text-center">
-                  <h1 class=mb-0>
-                    Research projects
-                  </h1>
+          <div class="row research-head">
+              <div class="section-heading col-12 col-lg-4">
+                  <h2>Research projects</h2>
+                  <!-- One key aspect that excites me about my research is to better understand quantum theories under extreme conditions probing very dense and hot regimes such as in compact star astrophysics and early universe cosmology -- also to unveil new physics at the electroweak scale. Theories at finite temperature and density require an interplay of perturbative and non-perturbative methods to access most sectors of their phase structure. It is exactly this dedicated combination of theoretical tools that I find most exciting. -->
               </div>
-              <div class=col-12>
-                <p style=text-align:justify>
-                    <!-- One key aspect that excites me about my research is to better understand quantum theories under extreme conditions probing very dense and hot regimes such as in compact star astrophysics and early universe cosmology -- also to unveil new physics at the electroweak scale. Theories at finite temperature and density require an interplay of perturbative and non-perturbative methods to access most sectors of their phase structure. It is exactly this dedicated combination of theoretical tools that I find most exciting. -->
-                </p>
+              <div class="col-12 col-lg-8">
                 <span class="d-none default-project-filter">*</span>
                 <div class=project-toolbar>
                     <div class="project-filters research-filters">
@@ -331,6 +354,10 @@
                         </a>
                     </div>
                 </div>
+              </div>
+          </div>
+          <div class="row">
+              <div class=col-12>
                 <div class="isotope projects-container row js-layout-row project-showcase">
 
                      <div class="col-12 isotope-item js-id-GW js-id-eq">
@@ -338,9 +365,9 @@
                             <div class="row align-items-center research-item">
                                 <div class="col-12 col-md-8">
                                     <div class="section-subheading article-title mb-0 mt-0 order-1">
-                                        <a href="#" onclick="return false">
+                                        <span>
                                           Precision thermodynamics for cosmological phase transitions
-                                        </a>
+                                        </span>
                                     </div>
                                     <div class="article-style order-3">
                                       Understanding the connection between the matter content of the universe and its thermal history is a major challenge in cosmology.
@@ -391,7 +418,7 @@
                                       data-copyright="© Anna Kormu"
                                       data-sources="https://blogs.helsinki.fi/koranna/visualisations/">
                                         <video src="https://blogs.helsinki.fi/koranna/files/2021/08/lisa_gw_blue.mp4"
-                                          style="width:80%;aspect-ratio:16/9" autoplay muted loop playsinline
+                                          style="width:80%;aspect-ratio:16/9" preload="none" muted loop playsinline
                                           aria-label="LISA orbiting the Sun as gravitational waves pass"></video>
                                         <figcaption>
                                           LISA visualization by
@@ -490,9 +517,9 @@
                             <div class="row align-items-center research-item">
                                 <div class="col-12 col-md-8">
                                     <div class="section-subheading article-title mb-0 mt-0 order-1">
-                                        <a href="#" onclick="return false">
+                                        <span>
                                           Cold dense matter and QCD pressure
-                                        </a>
+                                        </span>
                                     </div>
                                     <div class="article-style order-3">
                                       Determining the physical phase of matter inside neutron stars has been a long standing challenge. The central object to inspect is the equation of state of neutron stars which by including astrophysical observations can be constrained tightly.
@@ -533,7 +560,7 @@
       <div class="container">
         <div class="row">
           <div class="col-12 col-lg-4 section-heading">
-            <h1>Publications</h1>
+            <h2>Publications</h2>
             <!-- Filled in live from INSPIRE (js/publications.js); the numbers here are the fallback. -->
             <ul class="key-figures">
               <li>
@@ -561,7 +588,7 @@
               <div class="publication-panel publication-panel-live">
                 <div class="publication-panel-header">
                   <div>
-                    <h2 class="publication-subheading">Latest publication</h2>
+                    <h3 class="publication-subheading">Latest publication</h3>
                   </div>
                 </div>
                 <div id="inspire-latest-status" class="publication-status">Loading latest publication from INSPIRE...</div>
@@ -571,7 +598,7 @@
               <div class="publication-panel publication-panel-live">
                 <div class="publication-panel-header">
                   <div>
-                    <h2 class="publication-subheading">Top 5 most cited on INSPIRE</h2>
+                    <h3 class="publication-subheading">Top 5 most cited on INSPIRE</h3>
                   </div>
                 </div>
                 <div id="inspire-publications-status" class="publication-status">Loading publications from INSPIRE...</div>
@@ -581,7 +608,7 @@
               <div class="publication-panel publication-panel-static">
                 <div class="publication-panel-header publication-panel-header-static">
                   <div>
-                    <h2 class="publication-subheading">Current hand-picked selection</h2>
+                    <h3 class="publication-subheading">Current hand-picked selection</h3>
                   </div>
                 </div>
                 <ul class="fa-ul mb-0 publication-static-list">
@@ -678,8 +705,8 @@
       <div class=home-section-bg></div>
       <div class="container">
         <div class="row">
-          <div class="section-heading col-12 col-lg-4 mb-4 mb-lg-0 d-flex flex-column align-items-center align-items-lg-start">
-            <h1 class=mb-3>CV</h1>
+          <div class="section-heading col-12 col-lg-4 mb-4 mb-lg-0">
+            <h2 class=mb-3>CV</h2>
             <div class=cv-intro>
               <p>
                 I lead the Thermal field theory, Particles, and Cosmic phases (TPC) group
@@ -1093,8 +1120,8 @@
       <div class=home-section-bg></div>
       <div class="container">
         <div class="row">
-          <div class="section-heading col-12 col-lg-4 mb-3 mb-lg-0 d-flex flex-column align-items-center align-items-lg-start">
-            <h1>Teaching</h1>
+          <div class="section-heading col-12 col-lg-4 mb-3 mb-lg-0">
+            <h2>Teaching</h2>
           </div>
           <div class="col-12 col-lg-8">
             <div class="section-subheading article-title mb-0 mt-0">
@@ -1111,8 +1138,8 @@
       <div class=home-section-bg></div>
       <div class="container">
         <div class="row">
-          <div class="section-heading col-12 col-lg-4 mb-3 mb-lg-0 d-flex flex-column align-items-center align-items-lg-start">
-            <h1 class=mb-0>Recent & Upcoming Talks</h1>
+          <div class="section-heading col-12 col-lg-4 mb-3 mb-lg-0">
+            <h2>Recent &amp; Upcoming Talks</h2>
             <!-- Counted from js/talks-data.js by js/talks.js; the numbers here are the fallback. -->
             <ul class="key-figures">
               <li>
@@ -1148,8 +1175,8 @@
       <div class=home-section-bg></div>
       <div class="container">
         <div class=row>
-          <div class="section-heading col-12 col-lg-4 mb-3 mb-lg-0 d-flex flex-column align-items-center align-items-lg-start">
-            <h1 class=mb-0>Contact</h1>
+          <div class="section-heading col-12 col-lg-4 mb-3 mb-lg-0">
+            <h2>Contact</h2>
           </div>
           <div class="col-12 col-lg-8">
             <ul class="fa-ul" itemscope>
@@ -1171,7 +1198,7 @@
         </div>
       </div>
     </section>
-  </div>
+  </main>
   
   <div class=page-footer>
       <div class=container>
@@ -1213,6 +1240,7 @@
   <script src="js/teaching.js"></script>
   <script src="js/publications.js"></script>
   <script src="js/site.js"></script>
+  <script src="js/bubbles.js"></script>
 
 </body>
 </html>

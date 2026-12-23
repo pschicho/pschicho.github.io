@@ -7,6 +7,29 @@
 /* compile a customised Bootstrap 4 in here; these rules carry its settings */
 /* (brand color, 30px gutters, 1290px container, navbar colors) over to   */
 /* Bootstrap 5 so the theme rules below render as before.                   */
+/* Palette of the TPC logo: its gradient, and the magenta of the rule under "TPC". */
+:root {
+    --ink: #1a1c2e;
+    --muted: #5d6173;
+    --rule: #dfe1ea;
+    --paper: #fff;
+    --paper-alt: #f6f6fa;
+    --accent: #cf0062;
+    --tint: rgba(21, 101, 192, .07);
+    --tint-strong: rgba(21, 101, 192, .13);
+}
+
+body.dark {
+    --ink: #f4f4fa;
+    --muted: #a9adc2;
+    --rule: rgba(255, 255, 255, .14);
+    --paper: #171a2b;
+    --paper-alt: #1d2135;
+    --accent: #ff5f9e;
+    --tint: rgba(187, 222, 251, .08);
+    --tint-strong: rgba(187, 222, 251, .15);
+}
+
 :root {
     --bs-primary: #1565c0;
     --bs-primary-rgb: 21, 101, 192;
@@ -47,11 +70,11 @@ a.badge:hover, a.badge:focus {
 }
 
 .navbar {
-    --bs-navbar-color: #34495e;
-    --bs-navbar-hover-color: #2962ff;
-    --bs-navbar-active-color: #2962ff;
-    --bs-navbar-brand-color: #fff;
-    --bs-navbar-brand-hover-color: #2962ff;
+    --bs-navbar-color: var(--ink);
+    --bs-navbar-hover-color: var(--ink);
+    --bs-navbar-active-color: var(--ink);
+    --bs-navbar-brand-color: var(--ink);
+    --bs-navbar-brand-hover-color: var(--ink);
     --bs-navbar-brand-font-size: 1.2rem;
     --bs-navbar-brand-padding-y: .35rem;
     --bs-navbar-toggler-padding-x: 0;
@@ -107,6 +130,11 @@ a.badge:hover, a.badge:focus {
     --bs-btn-disabled-border-color: #1565c0;
 }
 
+.dark .btn-outline-primary {
+    --bs-btn-color: #bbdefb;
+    --bs-btn-border-color: #5b8fc9;
+}
+
 .card {
     --bs-card-spacer-y: 1.25rem;
     --bs-card-spacer-x: 1.25rem;
@@ -141,7 +169,7 @@ html {
 
 @media screen and (min-width: 58em) {
     html {
-        font-size:21px
+        font-size: 18px;
     }
 }
 
@@ -566,7 +594,7 @@ div.alert-warning > div:first-child::before {
 }
 
 .article-title a {
-    color: #151515;
+    color: inherit;
     transition:color .6s ease
 }
 
@@ -1186,9 +1214,13 @@ a.summary-link {
  **************************************************/
 
 .navbar {
+    /* black in both themes, so it brings its own colors */
+    --ink: #fff;
+    --paper: #000;
+    --rule: rgba(255, 255, 255, .16);
+    --accent: #ff5f9e;
     height: 70px;
-    background: #000;
-    box-shadow: 0 .125rem .25rem rgba(0, 0, 0, .11);
+    background: var(--paper);
     font-size: 16.17px;
     padding:0 1rem
 }
@@ -1218,31 +1250,22 @@ a.summary-link {
     display:flex
 }
 
-.navbar .navbar-nav .nav-link {
-/*    color:rgba(52, 73, 94, .85)*/
-    color:#fff
-}
-
-.navbar .navbar-nav .nav-link.active,
-.navbar .navbar-nav .nav-link:hover,
+.navbar .navbar-nav .nav-link,
 .navbar .navbar-nav .nav-link:focus {
-    font-weight: 700;
-    color:#2962ff !important
+    color: var(--ink);
 }
 
-.navbar .navbar-nav .nav-link.active {
-    font-weight: 700;
-    color:#2962ff !important
+/* Section links: the magenta rule of the logo marks the current section. */
+.main-menu-item .nav-link > span {
+    padding-bottom: .3em;
+    background: linear-gradient(var(--accent), var(--accent)) left bottom / 0 2px no-repeat;
+    transition: background-size .25s ease;
 }
 
-.navbar .navbar-nav .nav-link:hover {
-    font-weight: 700;
-    color:#2962ff !important
-}
-
-.navbar .navbar-nav .nav-link:focus {
-    font-weight: 700;
-    color:#fff
+.main-menu-item .nav-link:hover > span,
+.main-menu-item .nav-link:focus-visible > span,
+.main-menu-item .nav-link.active > span {
+    background-size: 100% 2px;
 }
 
 .navbar .dropdown-menu {
@@ -1299,7 +1322,7 @@ a.summary-link {
 }
 
 #navbar-main .main-menu-item ul li .nav-link {
-    color:#fff
+    color: var(--ink);
 }
 
 @media (max-width: 991.98px) {
@@ -1332,7 +1355,8 @@ a.summary-link {
         left: 0;
         top: 50px;
         width: 100%;
-        background-color:#000;
+        background-color: var(--paper);
+        border-bottom: 1px solid var(--rule);
         text-align:center !important
     }
 
@@ -2132,9 +2156,9 @@ html[dir=rtl] body {
 }
 
 .home-section {
-    background: #fff;
+    background: var(--paper);
     position: relative;
-    padding: 110px 0;
+    padding: 96px 0;
     z-index:0
 }
 
@@ -2217,15 +2241,7 @@ html[dir=rtl] body {
 }
 
 .home-section:nth-of-type(even) {
-    background:#f7f7f7
-}
-
-.dark .home-section {
-    background:#272935
-}
-
-.dark .home-section:nth-of-type(even) {
-    background:#23252f
+    background: var(--paper-alt);
 }
 
 @media screen and (max-width: 768px) {
@@ -2238,8 +2254,35 @@ html[dir=rtl] body {
     }
 }
 
-.section-heading h1 {
-    margin:0 0 10px
+.section-heading h1,
+.section-heading h2 {
+    margin: 0;
+    font-size: 2.1rem;
+    text-wrap: balance;
+}
+
+/* The rule under "TPC" in the group logo */
+.section-heading h1::after,
+.section-heading h2:not(.visually-hidden)::after {
+    content: '';
+    display: block;
+    width: 2.75rem;
+    height: 3px;
+    margin: .7rem 0 1rem;
+    background: var(--accent);
+}
+
+/* Section headings stay in view next to long columns. */
+@media (min-width: 992px) {
+    .section-heading {
+        position: sticky;
+        top: 100px;
+        align-self: flex-start;
+    }
+}
+
+.home-section p {
+    max-width: 42rem;
 }
 
 .section-subheading {
@@ -2262,7 +2305,7 @@ html[dir=rtl] body {
 
 .see-all {
     margin-top: 2rem;
-    text-transform:uppercase
+    font-weight: 700;
 }
 
 .dark .alert pre, .dark .article-style aside pre, .article-style .dark aside pre, .dark .alert code, .dark .article-style aside code, .article-style .dark aside code {
@@ -2543,8 +2586,8 @@ ul.ul-edu li .description p.institution {
 }
 
 .experience .card-text, .experience .card-text p {
-    color: #000 !important;
-    font-size:.75rem !important
+    color: var(--ink) !important;
+    font-size: .85rem !important;
 }
 
 .dark .experience .text-muted {
@@ -2566,11 +2609,53 @@ ul.ul-edu li .description p.institution {
 }
 
 .experience .m-2 .border, .experience .col.border-end {
-    border-color:#1565c0 !important
+    border-color: var(--rule) !important;
+}
+
+.experience .m-2 .border {
+    border-width: 2px !important;
+    border-color: var(--muted) !important;
 }
 
 .experience .m-2 .border.exp-fill {
-    background-color:#1565c0 !important
+    border-color: var(--accent) !important;
+    background-color: var(--accent) !important;
+}
+
+/* Entries sit directly on the page; the line on the left holds them together. */
+.experience .card,
+.dark .experience .card {
+    margin: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+}
+
+.experience .card::before, .experience .card::after {
+    content: none;
+}
+
+.experience .card .card-body {
+    padding: .5rem 0;
+}
+
+.experience .card .card-text {
+    padding: .35rem 0 0 calc(56px + .5rem);
+}
+
+.experience .card .section-subheading a,
+.dark .experience .card .section-subheading a {
+    color: var(--ink);
+}
+
+.experience .exp-title.text-muted {
+    color: var(--ink) !important;
+}
+
+@media (max-width: 575.98px) {
+    .experience .card .card-text {
+        padding-left: 0;
+    }
 }
 
 .featurette {
@@ -2785,7 +2870,7 @@ a.hero-cta-alt:active, a.hero-cta-alt:focus, a.hero-cta-alt:hover {
 
 body.dark, .dark .docs-toc-link, .dark .modal button.close, .dark input {
     color: #f8f8f2;
-    background:#23252f
+    background: var(--paper);
 }
 
 .dark .form-control {
@@ -2911,178 +2996,178 @@ div.chart {
     overflow-x: auto
 }
 
+/* ── Publications ────────────────────────────────────────────────────────── */
 .publication-stack {
     display: grid;
-    gap: 1.5rem;
-}
-
-.publication-panel {
-    padding: 1.5rem;
-    border: 1px solid rgba(21, 101, 192, .12);
-    border-radius: 1rem;
-    box-shadow: 0 20px 45px rgba(21, 101, 192, .08);
-}
-
-.publication-panel-live {
-    background: linear-gradient(135deg, rgba(21, 101, 192, .08), rgba(255, 193, 7, .12));
-}
-
-.publication-panel-static {
-    background: linear-gradient(180deg, rgba(255, 255, 255, .96), rgba(248, 249, 250, .92));
-}
-
-.publication-panel-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 1rem;
-    margin-bottom: 1rem;
-}
-
-.publication-panel-kicker {
-    display: inline-flex;
-    align-items: center;
-    padding: .35rem .75rem;
-    border-radius: 999px;
-    font-size: .75rem;
-    font-weight: 700;
-    letter-spacing: .04em;
-    text-transform: uppercase;
-    color: #0d417b;
-    background: rgba(255, 255, 255, .8);
+    gap: 2.75rem;
 }
 
 .publication-subheading {
-    margin-bottom: .35rem;
+    margin: 0 0 .25rem;
     font-size: 1.15rem;
 }
 
-.publication-intro,
-.publication-status,
-.publication-card-authors,
-.publication-card-meta {
-    margin-bottom: 0;
-    color: rgba(33, 37, 41, .72);
+.publication-status {
+    padding: 1rem 0;
+    border-top: 1px solid var(--rule);
+    color: var(--muted);
 }
 
-.publication-status {
-    padding: .85rem 1rem;
-    border-radius: .85rem;
-    background: rgba(255, 255, 255, .72);
+/* room for the entries, so the page does not jump when INSPIRE answers */
+#inspire-latest-status {
+    min-height: 8.5rem;
+}
+
+#inspire-publications-status {
+    min-height: 42rem;
+}
+
+#inspire-publications-status.is-error,
+#inspire-latest-status.is-error {
+    min-height: 0;
 }
 
 .publication-live-list {
-    list-style: none;
-    padding: 0;
     margin: 0;
-    display: grid;
-    gap: 1rem;
+    padding: 0;
+    list-style: none;
 }
 
+/* The number the list is sorted by, then the paper. */
 .publication-card {
-    padding: 1.1rem 1.15rem;
-    border-radius: .95rem;
-    background: rgba(255, 255, 255, .92);
-    border: 1px solid rgba(13, 65, 123, .08);
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    gap: 0 1rem;
+    padding: 1.1rem 0;
+    border-top: 1px solid var(--rule);
 }
 
-.publication-card-topline {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 1rem;
-    margin-bottom: .65rem;
-}
-
-.publication-rank,
-.publication-citations {
-    font-size: .82rem;
+.publication-figure {
+    display: block;
+    font-family: 'Lora', serif;
+    font-size: 1.45rem;
     font-weight: 700;
+    line-height: 1.2;
+    color: var(--ink);
 }
 
-.publication-rank {
-    color: #0d417b;
-    text-transform: uppercase;
-    letter-spacing: .04em;
-}
-
-.publication-citations {
-    padding: .3rem .65rem;
-    border-radius: 999px;
-    color: #5c4500;
-    background: rgba(255, 193, 7, .28);
+.publication-figure-label {
+    display: block;
+    font-size: .78rem;
+    color: var(--muted);
 }
 
 .publication-card-title {
-    margin-bottom: .45rem;
-    font-size: 1.05rem;
+    margin: 0 0 .3rem;
+    font-size: 1.08rem;
     line-height: 1.4;
+    text-wrap: pretty;
 }
 
-.publication-card-authors {
-    margin-bottom: .5rem;
-    font-size: .95rem;
-}
-
+.publication-card-authors,
 .publication-card-meta {
-    font-size: .92rem;
+    margin: 0;
+    font-size: .9rem;
+    color: var(--muted);
+}
+
+.publication-card-authors strong {
+    color: var(--ink);
 }
 
 .publication-card-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 1rem;
-    margin-top: .8rem;
+    gap: 0 1.1rem;
+    margin-top: .35rem;
+    font-size: .9rem;
+}
+
+.publication-static-list {
+    margin-left: 0;
+    padding: 1.1rem 0 0 2em;
+    border-top: 1px solid var(--rule);
+}
+
+.publication-static-list li {
+    max-width: 42rem;
 }
 
 .publication-static-list li + li {
     margin-top: 1rem;
 }
 
-@media (max-width: 767.98px) {
-    .publication-panel {
-        padding: 1.2rem;
+.publication-static-list .text-warning {
+    color: var(--accent) !important;
+}
+
+@media (max-width: 575.98px) {
+    .publication-card {
+        grid-template-columns: 4rem minmax(0, 1fr);
+        gap: 0 .75rem;
     }
 
-    .publication-panel-header,
-    .publication-card-topline {
+    .publication-figure {
+        font-size: 1.25rem;
+    }
+
+    #inspire-publications-status {
+        min-height: 56rem;
+    }
+}
+
+/* ── Talks and lectures: date next to the entry ──────────────────────────── */
+.stream-item {
+    gap: 0 1rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--rule);
+}
+
+.stream-item:not(:last-child) {
+    margin-bottom: 1.1rem;
+}
+
+.stream-item .article-title {
+    font-size: 1.08rem;
+}
+
+.stream-date {
+    flex: 0 0 6.5rem;
+    padding-top: .15rem;
+    font-size: .85rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+}
+
+.stream-tag {
+    display: block;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+.stream-item .stream-meta {
+    margin-top: .15rem;
+}
+
+.stream-item .article-metadata {
+    font-size: .9rem;
+    letter-spacing: 0;
+    color: var(--muted);
+}
+
+@media (max-width: 575.98px) {
+    .stream-item {
         flex-direction: column;
-        align-items: flex-start;
     }
-}
 
-.dark .publication-panel {
-    border-color: rgba(255, 255, 255, .08);
-    box-shadow: none;
-}
+    .stream-date {
+        flex-basis: auto;
+    }
 
-.dark .publication-panel-live {
-    background: linear-gradient(135deg, rgba(21, 101, 192, .2), rgba(255, 193, 7, .14));
-}
-
-.dark .publication-panel-static,
-.dark .publication-card,
-.dark .publication-status,
-.dark .publication-panel-kicker {
-    background: rgba(40, 42, 54, .9);
-}
-
-.dark .publication-panel-kicker,
-.dark .publication-rank,
-.dark .publication-card-title a {
-    color: #8ec5ff;
-}
-
-.dark .publication-intro,
-.dark .publication-status,
-.dark .publication-card-authors,
-.dark .publication-card-meta {
-    color: rgba(255, 255, 255, .72);
-}
-
-.dark .publication-citations {
-    color: #ffe08a;
-    background: rgba(255, 193, 7, .18);
+    .stream-tag {
+        display: inline;
+        margin-left: .5rem;
+    }
 }
 
 /* ── Group member cards ──────────────────────────────────────────────────── */
@@ -3090,37 +3175,33 @@ div.chart {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
-    margin-top: 6px;
-    margin-bottom: 4px;
 }
 
 .member-card {
     display: flex;
     align-items: stretch;
-    border: 1px solid #dee2e6;
+    border: 1px solid var(--rule);
     border-radius: 6px;
+    background: var(--paper);
     overflow: hidden;
     padding: 0;
     gap: 0;
     flex: 0 1 calc(50% - 5px);
-    min-width: 200px;
+    min-width: min(100%, 19rem);
     min-height: 80px;
 }
 
-.dark .member-card {
-    border-color: rgba(255,255,255,.15);
-}
-
 .member-photo {
-    flex: 0 0 25%;
-    width: 25%;
+    flex: 0 0 6rem;
+    width: 6rem;
+    aspect-ratio: 1;
     object-fit: cover;
     display: block;
 }
 
 .member-photo-placeholder {
-    flex: 0 0 25%;
-    width: 25%;
+    flex: 0 0 6rem;
+    width: 6rem;
     background: #e9ecef;
     display: flex;
     align-items: center;
@@ -3207,16 +3288,19 @@ html {
     display: inline;
 }
 
-/* group section: the member list sits next to the "Group members" heading, so drop
-   the list's own top spacing and line its first label up with the heading */
-@media (min-width: 768px) {
-    #group-members-root > div:first-child {
-        margin-top: 0 !important;
-    }
+#group-members-root h3 {
+    margin: 1.75rem 0 .6rem;
+    font-size: 1.15rem;
+}
 
-    #group-members-root > div:first-child > h4 {
-        margin-top: 11px; /* baseline of the larger "Group members" heading */
-    }
+.former-members {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.former-members span {
+    color: var(--muted);
 }
 
 /* thesis enquiry form (thesis/index.html, js/thesis-form.js) */
@@ -3349,14 +3433,87 @@ html {
 }
 
 /* About section (index.html #about) */
+#about {
+    overflow: hidden;
+    cursor: crosshair;
+}
+
+#about :is(p, h1, h2, h3, li, .avatar) {
+    cursor: auto;
+}
+
+/* js/bubbles.js */
+.bubble-canvas {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+}
+
+/* below the greeting: bubble button on the left, Christmas tree on the right */
+.hero-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    min-height: 4.5rem;
+    margin-top: 1.5rem;
+}
+
+.xmas-tree {
+    margin-left: auto;
+    color: var(--ink);
+}
+
+.dark .xmas-tree {
+    color: var(--ink);
+}
+
+.xmas-tree:hover, .xmas-tree:focus-visible,
+.dark .xmas-tree:not(.btn):hover, .dark .xmas-tree:not(.btn):focus-visible {
+    color: var(--accent);
+}
+
+.xmas-tree svg {
+    display: block;
+    fill: none; /* line drawing; the theme fills inline SVGs */
+    width: 4.5rem;
+    height: auto;
+}
+
+.bubble-button {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: .85rem;
+    color: var(--bs-link-color);
+    text-decoration: underline;
+    text-underline-offset: .15em;
+}
+
+.dark .bubble-button {
+    color: #bbdefb;
+}
+
 .bio-greeting {
     margin-top: 0;
+    font-size: clamp(2.25rem, 1.6rem + 2vw, 3rem);
 }
 
 .bio-lead {
     font-family: 'Lora', serif;
-    font-size: 1.2rem;
-    line-height: 1.55;
+    font-size: 1.35rem;
+    line-height: 1.5;
+}
+
+.home-section .bio-lead {
+    max-width: 46rem;
+}
+
+.portrait-title h3 a {
+    display: inline-block;
+    padding: .2rem 0; /* large enough to tap */
 }
 
 .bio-actions {
@@ -3404,10 +3561,8 @@ html {
 
 .bio-label {
     margin: 1.5rem 0 .5rem;
-    font-size: .8rem;
-    letter-spacing: .04em;
-    text-transform: uppercase;
-    color: #6c757d;
+    font-size: 1rem;
+    font-weight: 700;
 }
 
 .bio-interests {
@@ -3422,17 +3577,13 @@ html {
 .bio-interests li {
     padding: .15rem .7rem;
     border-radius: 999px;
-    font-size: .78rem;
-    background: rgba(21, 101, 192, .08);
+    font-size: .85rem;
+    background: #e9eff8;
     color: #1f3a5f;
 }
 
-.dark .bio-label {
-    color: rgba(255, 255, 255, .6);
-}
-
 .dark .bio-interests li {
-    background: rgba(187, 222, 251, .1);
+    background: #2a3149;
     color: #dbe9f7;
 }
 
@@ -3474,9 +3625,9 @@ html {
 
 .key-figure-label {
     display: block;
-    font-size: .72rem;
+    font-size: .78rem;
     line-height: 1.3;
-    color: #6c757d;
+    color: var(--muted);
 }
 
 @media (max-width: 991.98px) {
@@ -3497,15 +3648,32 @@ html {
     color: #bbdefb;
 }
 
-.dark .key-figure-label {
-    color: rgba(255, 255, 255, .6);
+/* research section: filter tiles with the thumbnails of the ERC proposal */
+.research-head {
+    margin-bottom: 1.5rem;
 }
 
-/* research section: filter tiles with the thumbnails of the ERC proposal */
+.project-showcase .view-showcase {
+    padding: 0;
+}
+
+.research-item .article-title {
+    line-height: 1.35;
+    margin-bottom: .5rem !important;
+}
+
+.research-item .article-style + .article-style {
+    margin-top: .8rem;
+}
+
+.research-item video {
+    background: #0d0b2b; /* night sky until the first frame arrives */
+}
+
 .research-filters {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
+    margin-left: -.4rem;
     align-items: flex-start;
     gap: .75rem;
 }
@@ -3514,7 +3682,7 @@ html {
     display: flex;
     flex-direction: column;
     align-items: center;
-    width: 8rem;
+    width: 7.75rem;
     padding: .6rem .4rem .5rem;
     border: 2px solid transparent;
     border-radius: 8px;
@@ -3570,6 +3738,7 @@ html {
 @media (max-width: 575.98px) {
     .research-filters {
         gap: .5rem;
+        margin-left: 0;
     }
 
     .research-filter {
@@ -3600,4 +3769,26 @@ html {
 /* `.dark .btn-primary` resets the text color to black */
 .dark .cv-intro .btn-primary {
     color: #fff;
+}
+
+/* Links inside running text are underlined, not marked by color alone. */
+.home-section p:not(.publication-card-links) > a:not(.btn),
+.research-item .article-style a,
+.research-item figcaption a,
+.publication-static-list a,
+.cv-intro p a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: .15em;
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after {
+        transition-duration: .01ms !important;
+    }
 }
