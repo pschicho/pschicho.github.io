@@ -35,6 +35,16 @@ window.TALKS = [
     "category": "Conference"
   },
   {
+    "title": "TBA",
+    "description": "",
+    "date": "2027-03-03",
+    "type": "talk",
+    "event": "Gradient Flow in QCD and Strongly Coupled Field Theories",
+    "location": "Central China Normal University, Wuhan, China",
+    "talkUrl": "https://indico.ihep.ac.cn/event/30090/",
+    "category": "Conference"
+  },
+  {
     "title": "From 3D EFT to the 4D lattice for cosmological phase transitions",
     "description": "",
     "date": "2026-12-17",
