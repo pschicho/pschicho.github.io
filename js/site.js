@@ -121,22 +121,29 @@
   });
 
   /* ---------------------------------------------------------------------------
-   * Videos (LISA, 12 MB) load and play only while they are on screen. With
-   * reduced motion they wait for the visitor to press play.
+   * Videos (LISA, 12 MB) loop without controls, and load and play only while they
+   * are on screen. A phone that blocks autoplay (e.g. iPhones in Low Power Mode)
+   * starts them at the first touch.
    * --------------------------------------------------------------------------- */
 
   document.querySelectorAll('video[preload=none]').forEach(function (video) {
-    if (reducedMotion) {
-      video.controls = true;
-      return;
+    let onScreen = false;
+    function update() {
+      if (!onScreen) {
+        video.pause();
+      } else if (video.paused) {
+        video.play().catch(function () { /* blocked or interrupted: the next event retries */ });
+      }
     }
     new IntersectionObserver(function (entries) {
-      if (entries[entries.length - 1].isIntersecting) {
-        video.play().catch(function () { video.controls = true; });
-      } else {
-        video.pause();
-      }
+      onScreen = entries[entries.length - 1].isIntersecting;
+      update();
     }).observe(video);
+    // Touches, and coming back to the page from another tab, app, or page.
+    ['touchend', 'click', 'visibilitychange'].forEach(function (type) {
+      document.addEventListener(type, update, { passive: true });
+    });
+    window.addEventListener('pageshow', update);
   });
 
   /* ---------------------------------------------------------------------------
