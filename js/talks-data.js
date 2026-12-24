@@ -45,6 +45,17 @@ window.TALKS = [
     "category": "Conference"
   },
   {
+    "title": "Matching higher-dimensional operators at finite temperature for general models",
+    "description": "",
+    "date": "2026-12-24",
+    "type": "seminar talk (online)",
+    "connector": "in",
+    "event": "the Computer Physics Communications Seminar Series",
+    "talkUrl": "https://cassyni.com/events/Laym2xKnJmeCFjkKj7E1jK",
+    "category": "Seminar",
+    "videoUrl": "https://cassyni.com/events/Laym2xKnJmeCFjkKj7E1jK"
+  },
+  {
     "title": "From 3D EFT to the 4D lattice for cosmological phase transitions",
     "description": "",
     "date": "2026-12-17",
